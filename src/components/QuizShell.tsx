@@ -10,6 +10,7 @@ type Props = {
   selected: string | null; correctId: string; onAnswer: (id: string) => void
   onNext: () => void; finished: boolean; onRestart: () => void
   feedback?: string; onRetry?: () => void
+  hideOptions?: boolean
 }
 export default function QuizShell(p: Props) {
   const [spokenFeedback, setSpokenFeedback] = useState('')
@@ -30,9 +31,15 @@ export default function QuizShell(p: Props) {
     const timer = window.setTimeout(() => speakIndonesian(message), 120)
     return () => window.clearTimeout(timer)
   }, [p.selected, p.correctId, p.finished, p.feedback])
+  useEffect(() => {
+    if (!p.finished || p.score !== p.total) return
+    const message = 'Good Job! Kamu hebat sekali!'
+    const timer = window.setTimeout(() => speakIndonesian(message), 300)
+    return () => window.clearTimeout(timer)
+  }, [p.finished, p.score, p.total])
   if (p.finished) return (
     <div className="game-panel mx-auto max-w-2xl p-7 text-center md:p-10">
-      <div className="mb-3 text-6xl">🏆</div><h2 className="text-3xl font-black text-slate-800">Hebat sekali!</h2>
+      <div className="mb-3 text-6xl">🏆</div><h2 className="text-3xl font-black text-slate-800">{p.score === p.total ? 'Good Job! Kamu hebat sekali!' : 'Hebat sekali!'}</h2>
       <p className="mt-2 text-lg font-bold text-slate-500">Yaya mendapat {p.score} dari {p.total} bintang!</p>
       <div className="my-6 text-5xl">{'⭐'.repeat(Math.max(1, p.score))}</div>
       <button className="primary-button mx-auto" onClick={p.onRestart}><RotateCcw size={18}/> Main lagi</button>
@@ -47,7 +54,7 @@ export default function QuizShell(p: Props) {
       <div className="progress-track mb-7"><div className="progress-fill" style={{ width: `${(p.index / p.total) * 100}%` }}/></div>
       <div className="mb-5 flex flex-col items-center gap-3"><h2 className="text-center text-2xl font-black text-slate-800 md:text-3xl">{p.question}</h2><SpeakButton text={p.question} label="Dengarkan pertanyaan" /></div>
       <div className="visual-stage mb-7">{p.visual}</div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      {!p.hideOptions && <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {p.options.map(o => {
           const state = p.selected ? (o.id === p.selected ? (o.id === p.correctId ? 'correct' : 'wrong') : p.selected === p.correctId ? 'muted' : '') : ''
           return <button key={o.id} disabled={p.selected === p.correctId} onClick={() => p.onAnswer(o.id)} className={`answer-card ${state}`}>
@@ -55,7 +62,7 @@ export default function QuizShell(p: Props) {
             <span className="font-extrabold">{o.label}</span>
           </button>
         })}
-      </div>
+      </div>}
       <div className="mt-5 flex min-h-14 items-center justify-between gap-3">
         <p aria-live="polite" className={`font-extrabold ${p.selected ? (p.selected === p.correctId ? 'text-emerald-600' : 'text-orange-500') : 'text-slate-400'}`}>{spokenFeedback || (p.selected ? (p.selected === p.correctId ? 'Yay, kamu benar! 🎉' : 'Tidak apa-apa, coba lagi ya! 💗') : 'Pilih jawaban yang benar ya!')}</p>
         {p.selected === p.correctId && <button className="primary-button" onClick={p.onNext}>Lanjut <span>→</span></button>}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buah apel" shape-rendering="geometricPrecision">
+  <title>Buah apel</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g stroke="#171717" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+    <!-- Leaf -->
+    <path d="M272 100 C286 55 343 49 366 76 C338 109 302 117 272 100Z"/>
+    <path d="M281 98 Q317 82 350 75" fill="none"/>
+    <!-- Stem -->
+    <path d="M252 119 Q242 91 257 72" fill="none"/>
+    <!-- Apple silhouette -->
+    <path d="M256 143 C220 111 166 127 139 164 C105 212 125 300 160 356 C186 399 221 420 256 398 C291 420 326 399 352 356 C387 300 407 212 373 164 C346 127 292 111 256 143Z"/>
+    <path d="M256 143 Q231 119 206 130" fill="none"/>
+    <!-- Face -->
+    <ellipse cx="220" cy="263" rx="11" ry="15" fill="#171717" stroke="none"/>
+    <ellipse cx="292" cy="263" rx="11" ry="15" fill="#171717" stroke="none"/>
+    <path d="M235 300 Q256 320 277 300" fill="none"/>
+    <ellipse cx="190" cy="296" rx="14" ry="8"/>
+    <ellipse cx="322" cy="296" rx="14" ry="8"/>
+  </g>
+</svg>

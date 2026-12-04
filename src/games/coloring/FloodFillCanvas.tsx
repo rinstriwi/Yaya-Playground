@@ -7,14 +7,13 @@ type FloodFillCanvasProps = {
   imageSrc: string
   color: string
   imageLabel: string
-  onComplete?: () => void
 }
 
 /**
  * Displays SVG line art and colors closed regions with a canvas flood-fill.
  * The SVG stays as the top outline layer, so the black drawing remains crisp.
  */
-export default function FloodFillCanvas({ imageSrc, color, imageLabel, onComplete }: FloodFillCanvasProps) {
+export default function FloodFillCanvas({ imageSrc, color, imageLabel }: FloodFillCanvasProps) {
   const visibleCanvasRef = useRef<HTMLCanvasElement>(null)
   const baseCanvasRef = useRef<HTMLCanvasElement | null>(null)
   const lineCanvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -138,9 +137,6 @@ export default function FloodFillCanvas({ imageSrc, color, imageLabel, onComplet
       <p aria-live="polite" className="mt-2 min-h-5 text-center text-xs font-bold text-slate-500">{message}</p>
       <button type="button" onClick={handleReset} disabled={!ready} className="mt-2 w-full rounded-xl border-2 border-pink-100 bg-white px-4 py-2 text-sm font-extrabold text-pink-600 disabled:opacity-40">
         Hapus warna gambar ini
-      </button>
-      <button type="button" onClick={onComplete} disabled={!ready} className="primary-button mt-3 w-full disabled:opacity-40">
-        Selesai mewarnai 🎉
       </button>
     </div>
   )

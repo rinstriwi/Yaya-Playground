@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buah mangga" shape-rendering="geometricPrecision">
+  <title>Buah mangga</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g stroke="#171717" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+    <!-- Leaf and stem -->
+    <path d="M250 125 Q236 91 251 65" fill="none"/>
+    <path d="M255 91 C279 45 342 43 365 74 C338 112 292 120 255 91Z"/>
+    <path d="M265 91 Q313 82 346 72" fill="none"/>
+    <!-- Mango body -->
+    <path d="M253 128 C193 104 135 136 119 204 C99 289 158 387 239 417 C281 433 344 394 378 332 C416 262 386 171 323 139 C298 126 276 126 253 128Z"/>
+    <path d="M163 179 Q139 225 157 276" fill="none"/>
+    <!-- Face -->
+    <ellipse cx="226" cy="279" rx="10" ry="14" fill="#171717" stroke="none"/>
+    <ellipse cx="292" cy="279" rx="10" ry="14" fill="#171717" stroke="none"/>
+    <path d="M239 313 Q259 332 279 312" fill="none"/>
+    <ellipse cx="194" cy="310" rx="14" ry="8"/>
+    <ellipse cx="324" cy="310" rx="14" ry="8"/>
+  </g>
+</svg>

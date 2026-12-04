@@ -68,6 +68,7 @@ button{font:inherit;cursor:pointer}
 .size-object{display:flex;min-width:65px;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;color:#77647e}
 .size-object span{display:grid;height:92px;align-items:end;filter:drop-shadow(0 4px 4px #7b66851c)}
 .size-object small{font-size:11px;font-weight:900}
+.size-choice{display:flex;min-width:0;flex:1;min-height:150px;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;border:3px solid transparent;border-radius:20px;background:#fff;padding:10px;color:#77647e;transition:.15s}.size-choice:hover:not(:disabled){transform:translateY(-3px);border-color:#e9b6d4;background:#fff8fc}.size-choice span{display:grid;height:112px;place-items:end;line-height:1}.size-choice small{font-size:11px;font-weight:900}.size-choice.correct{border-color:#79d4ae;background:#effcf5;color:#168653}.size-choice.wrong{border-color:#f4b58e;background:#fff5ed;color:#c36c34}.size-choice.muted{opacity:.45}.size-choice:disabled{cursor:default}
 @media(max-width:420px){.size-stage{gap:5px}.size-object{min-width:55px}.size-object span{height:80px}}
 
 /* Tablet layout: keep the home menu compact and the navigation easy to find. */

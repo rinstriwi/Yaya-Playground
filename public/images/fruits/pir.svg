@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buah pir" shape-rendering="geometricPrecision">
+  <title>Buah pir</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g stroke="#171717" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+    <!-- Leaf -->
+    <path d="M267 112 C279 65 330 48 363 70 C343 111 307 128 267 112Z"/>
+    <path d="M276 109 Q318 85 350 75" fill="none"/>
+    <path d="M250 127 Q244 100 257 80" fill="none"/>
+    <!-- Pear body -->
+    <path d="M256 130 C224 130 207 165 211 205 C214 240 178 276 153 324 C123 381 170 430 256 430 C342 430 389 381 359 324 C334 276 298 240 301 205 C305 165 288 130 256 130Z"/>
+    <!-- Face -->
+    <ellipse cx="225" cy="300" rx="9" ry="13" fill="#171717" stroke="none"/>
+    <ellipse cx="287" cy="300" rx="9" ry="13" fill="#171717" stroke="none"/>
+    <path d="M239 331 Q256 347 273 331" fill="none"/>
+    <ellipse cx="193" cy="329" rx="13" ry="8"/>
+    <ellipse cx="319" cy="329" rx="13" ry="8"/>
+  </g>
+</svg>
