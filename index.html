@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#ffb4c8">
+<title>Yaya's Playground</title>
+<style>
+:root{--ink:#49365d;--pink:#ffb4c8;--yellow:#ffdb79;--purple:#a997ff;--mint:#a9e9d0;--paper:#fffaf2}
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(145deg,#fff0d8,#ffe4ee 52%,#e8e2ff);min-height:100vh}
+button{font:inherit;cursor:pointer;touch-action:manipulation;border:0;color:inherit}
+.app{max-width:850px;margin:auto;padding:18px 16px 28px}
+.hero{border-radius:28px;padding:22px;background:linear-gradient(120deg,#ffdb79,#ffb4c8 55%,#bbaaff);box-shadow:0 7px 0 #d6a4c0;position:relative;overflow:hidden}
+.hero:after{content:"✨";position:absolute;right:20px;top:15px;font-size:52px;opacity:.8}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(32px,7vw,48px);line-height:1.02;margin:8px 0}.hero p{font-weight:700;margin:8px 0 16px}
+.stats{display:flex;gap:10px;max-width:350px}.stat{background:#ffffffd9;border-radius:16px;padding:9px 14px;flex:1;text-align:center;font-weight:900}.stat small{display:block;font-size:11px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:24px 3px 12px}.section-title h2{margin:0;font-size:23px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.game{background:#fffefa;border:3px solid white;border-radius:22px;padding:17px 10px;min-height:145px;box-shadow:0 5px 0 #e2d2dc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:transform .12s}
+.game:active,.btn:active,.choice:active{transform:scale(.97)}.game .emoji{font-size:43px}.game b{font-size:17px}.game small{color:#82728d;font-weight:700}
+.tip{margin-top:18px;background:#ffffffb8;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600}
+.panel{background:#fffefa;border:3px solid white;border-radius:26px;padding:17px;box-shadow:0 5px 0 #e2d2dc;text-align:center}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 12px}
+.btn{border-radius:15px;padding:12px 17px;font-weight:900;background:#7959d9;color:white}.btn.secondary{background:#f1eaff;color:#5c4785}
+.track{height:11px;border-radius:20px;background:#eee5f3;overflow:hidden;margin-bottom:15px}.fill{height:100%;background:#79d6a8;width:0%;transition:width .25s}
+.prompt{font-weight:800;color:#887797;font-size:14px}.question{font-size:clamp(22px,5vw,30px);font-weight:900;margin:7px 0}
+.visual{font-size:76px;line-height:1.35;min-height:105px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;margin:8px auto}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice{border:3px solid #eee5f3;background:#fff;border-radius:18px;min-height:94px;padding:12px 6px;font-size:26px;font-weight:900;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}
+.choice span:last-child{font-size:14px}.choice.correct{background:#dff8e9;border-color:#65c995}.choice.wrong{background:#ffe6e6;border-color:#f28c94}.choice:disabled{cursor:default}
+.feedback{min-height:35px;margin:12px 0 2px;font-size:18px;font-weight:900}
+.finish{padding:26px 16px}.finish .trophy{font-size:70px}.finish h2{font-size:29px;margin:8px}
+.hidden{display:none!important}.footer{text-align:center;color:#8b7896;font-size:12px;margin:20px 0 0}
+@media(min-width:600px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}.game{min-height:165px}.panel{padding:25px}.choice{min-height:115px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero">
+ <div class="eyebrow">WELCOME TO</div><h1>Yaya's<br>Playground! 🎈</h1>
+ <p>Belajar sambil bermain!</p>
+ <div class="stats"><div class="stat"><span>⭐ <b id="stars">0</b></span><small>Bintang Yaya</small></div><div class="stat"><span>🏆 <b id="done">0</b></span><small>Jawaban benar</small></div></div>
+</header>
+<section id="home">
+ <div class="section-title"><h2>Mau bermain apa?</h2><span style="font-size:32px">🐻</span></div>
+ <div class="games">
+  <button class="game" data-game="color"><span class="emoji">🌈</span><b>Color Quest</b><small>Belajar warna</small></button>
+  <button class="game" data-game="animal"><span class="emoji">🐘</span><b>Animal Friends</b><small>Kenali hewan</small></button>
+  <button class="game" data-game="count"><span class="emoji">🍓</span><b>Counting Garden</b><small>Belajar angka</small></button>
+  <button class="game" data-game="shape"><span class="emoji">🔷</span><b>Shape Master</b><small>Belajar bentuk</small></button>
+ </div>
+ <div class="tip"><span style="font-size:30px">💡</span><span>Yuk bermain bersama Ayah atau Bunda. Tidak perlu terburu-buru!</span></div>
+</section>
+<section id="play" class="hidden">
+ <div class="topline"><button class="btn secondary" id="back">← Menu</button><b id="gameName">Color Quest</b><b id="round">1/5</b></div>
+ <div class="track"><div class="fill" id="bar"></div></div>
+ <div class="panel">
+  <div class="prompt" id="instruction">Ayo cari warna!</div><div class="question" id="question">Mana warna merah?</div>
+  <div class="visual" id="visual">🔴</div><div class="choices" id="choices"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <button class="btn hidden" id="next" style="width:100%">Lanjut ➜</button>
+ </div>
+</section>
+<section id="finish" class="panel finish hidden">
+ <div class="trophy">🎉</div><h2>Hebat sekali, Yaya!</h2><p id="finishMsg">Kamu menyelesaikan permainan!</p><div id="finishStars" style="font-size:27px;margin:18px">⭐⭐⭐⭐⭐</div>
+ <button class="btn" id="again" style="width:100%">Main lagi 🔄</button><button class="btn secondary" id="homeFinish" style="width:100%;margin-top:9px">Kembali ke menu 🏡</button>
+</section>
+<div class="footer">🌼 Yaya's Playground · Versi 1.0 · Made with love 💜</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let stars=0,done=0,round=0,score=0,current='',questions=[],lastGame='';
+const games={
+ color:{name:'🌈 Color Quest',instruction:'Yuk, cari warna yang benar!',data:[['Merah','🔴'],['Biru','🔵'],['Kuning','🟡'],['Hijau','🟢'],['Ungu','🟣'],['Oranye','🟠'],['Merah muda','🩷']]},
+ animal:{name:'🐾 Animal Friends',instruction:'Hewan apa ini?',data:[['Kucing','🐱','Meong!'],['Anjing','🐶','Guk guk!'],['Sapi','🐮','Moo!'],['Bebek','🦆','Kwek kwek!'],['Gajah','🐘','Puuuuh!'],['Monyet','🐵','Uh uh ah ah!'],['Kelinci','🐰','Lompat!'],['Singa','🦁','Aum!']]},
+ count:{name:'🍓 Counting Garden',instruction:'Hitung benda-benda ini!',data:[[1,'🍓'],[2,'🍎'],[3,'⭐'],[4,'🦋'],[5,'🍊'],[6,'🐠'],[7,'🌼'],[8,'🍇'],[9,'❤️'],[10,'🐥']]},
+ shape:{name:'🔷 Shape Master',instruction:'Cari bentuk yang sama!',data:[['Lingkaran','🔴'],['Persegi','🟦'],['Segitiga','🔺'],['Bintang','⭐'],['Hati','❤️'],['Bulan','🌙'],['Berlian','🔷']]}
+};
+const shuffle=a=>{let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+function makeQuestions(type){
+ return shuffle(games[type].data).slice(0,5).map(item=>{
+  if(type==='count'){let n=item[0],opts=shuffle([...new Set([n,Math.max(1,n-1),Math.min(10,n+1),Math.max(1,n-2),Math.min(10,n+2)])]).slice(0,4);if(!opts.includes(n))opts[0]=n;return{answer:n,visual:item[1],options:shuffle(opts),label:String(n)}}
+  let opts=shuffle([item,...shuffle(games[type].data.filter(x=>x!==item)).slice(0,3)]);
+  return{answer:item[0],visual:item[1],options:opts,label:item[0],extra:item[2]};
+ });
+}
+function say(t){if(!('speechSynthesis'in window))return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function openGame(type){current=lastGame=type;questions=makeQuestions(type);round=0;score=0;$('home').classList.add('hidden');$('finish').classList.add('hidden');$('play').classList.remove('hidden');$('gameName').textContent=games[type].name;showQuestion()}
+function showQuestion(){
+ let q=questions[round];$('round').textContent=(round+1)+'/5';$('bar').style.width=(round/5*100)+'%';$('feedback').textContent='';$('next').classList.add('hidden');$('instruction').textContent=games[current].instruction;$('visual').style.fontSize='76px';$('visual').textContent=q.visual;
+ if(current==='color'){$('question').textContent='Mana warna '+q.label.toLowerCase()+'?';say('Mana warna '+q.label+'?')}
+ if(current==='animal'){$('question').textContent='Ini hewan apa?';say('Ini hewan apa?')}
+ if(current==='count'){$('visual').style.fontSize=q.answer>6?'39px':'53px';$('visual').textContent=Array(q.answer).fill(q.visual).join(' ');$('question').textContent='Ada berapa?';say('Ada berapa? Ayo hitung!')}
+ if(current==='shape'){$('question').textContent='Mana '+q.label.toLowerCase()+'?';say('Cari '+q.label)}
+ $('choices').innerHTML='';
+ q.options.forEach(opt=>{let b=document.createElement('button');b.className='choice';
+ if(current==='count')b.textContent=opt;
+ else{let e=document.createElement('span');e.style.fontSize='45px';e.textContent=opt[1];let l=document.createElement('span');l.textContent=opt[0];b.append(e,l)}
+ b.addEventListener('click',()=>choose(opt,b));$('choices').appendChild(b)});
+}
+function choose(opt,btn){
+ if(!$('next').classList.contains('hidden'))return;
+ let q=questions[round],correct=current==='count'?opt===q.answer:opt[0]===q.answer;
+ $('choices').querySelectorAll('button').forEach(b=>b.disabled=true);
+ if(correct){score++;stars++;done++;$('stars').textContent=stars;$('done').textContent=done;btn.classList.add('correct');$('feedback').textContent=shuffle(['Hebat sekali! ⭐','Pintar! 🎉','Yeay, benar! 💖','Wah, jago! 🌟'])[0];say(current==='animal'&&q.extra?'Benar! '+q.extra:'Hebat sekali! Jawaban benar!')}
+ else{btn.classList.add('wrong');$('feedback').textContent='Tidak apa-apa, yuk belajar lagi! 💗';say('Tidak apa-apa. Kita belajar lagi, ya!')}
+ $('bar').style.width=((round+1)/5*100)+'%';$('next').textContent=round===4?'Lihat hasil 🎉':'Lanjut ➜';$('next').classList.remove('hidden');
+}
+function finish(){$('play').classList.add('hidden');$('finish').classList.remove('hidden');$('finishMsg').textContent='Yaya menjawab benar '+score+' dari 5 soal. Kamu luar biasa!';$('finishStars').textContent='⭐'.repeat(score)+'☆'.repeat(5-score);say('Selamat Yaya! Kamu sudah menyelesaikan permainan. Hebat!')}
+document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>openGame(b.dataset.game)));
+$('back').addEventListener('click',()=>{$('play').classList.add('hidden');$('home').classList.remove('hidden');if('speechSynthesis'in window)speechSynthesis.cancel()});
+$('next').addEventListener('click',()=>{round++;if(round>=5)finish();else showQuestion()});
+$('again').addEventListener('click',()=>openGame(lastGame));
+$('homeFinish').addEventListener('click',()=>{$('finish').classList.add('hidden');$('home').classList.remove('hidden')});
+})();
+</script>
+</body></html>
