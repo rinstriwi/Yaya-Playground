@@ -31,7 +31,7 @@ export default function HomePage() {
           <span className="text-sm font-bold text-slate-400">5 permainan seru</span>
         </div>
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {games.map((g, i) => <Link key={g.path} to={g.path} className={`game-card group bg-gradient-to-br ${g.tone}`}>
+          {games.map((g) => <Link key={g.path} to={g.path} className={`game-card group bg-gradient-to-br ${g.tone}`}>
             <div className="mb-5 flex items-start justify-between"><div className="game-emoji">{g.emoji}</div><span className="rounded-full bg-white/75 px-3 py-1 text-[11px] font-black text-slate-500">{g.tag}</span></div>
             <h3 className="text-xl font-black text-slate-800">{g.title}</h3><p className="mt-1 text-sm font-bold text-slate-500">{g.desc}</p>
             <div className="mt-5 flex items-center justify-between"><span className="text-sm font-black text-pink-500">Main sekarang</span><span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-pink-500 shadow-sm transition group-hover:translate-x-1"><ArrowRight size={18}/></span></div>

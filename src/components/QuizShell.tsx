@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { RotateCcw, Star } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
 
 type Props = {
   index: number; total: number; score: number; question: string; visual: ReactNode
