@@ -6,6 +6,7 @@ import AnimalGame from '../games/animals/AnimalGame'
 import CountingGame from '../games/counting/CountingGame'
 import ShapeGame from '../games/shapes/ShapeGame'
 import FashionGame from '../games/fashion/FashionGame'
+import SizeGame from '../games/size/SizeGame'
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
       <Route path="/games/animals" element={<GameLayout title="Animal Friends" subtitle="Kenali teman-teman hewan! 🐾" emoji="🐻"><AnimalGame /></GameLayout>} />
       <Route path="/games/counting" element={<GameLayout title="Counting Garden" subtitle="Ayo berhitung bersama!" emoji="🌷"><CountingGame /></GameLayout>} />
       <Route path="/games/shapes" element={<GameLayout title="Shape Master" subtitle="Temukan bentuk yang cocok!" emoji="⭐"><ShapeGame /></GameLayout>} />
+      <Route path="/games/size" element={<GameLayout title="Big & Small" subtitle="Yuk, cari benda yang paling besar atau paling kecil!" emoji="🐘"><SizeGame /></GameLayout>} />
       <Route path="/games/fashion" element={<GameLayout title="Fashion Studio" subtitle="Mix, match, dan buat gaya sendiri!" emoji="👗"><FashionGame /></GameLayout>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -7,6 +7,7 @@ const games = [
   { path: '/games/counting', title: 'Counting Garden', desc: 'Belajar berhitung sambil bermain', emoji: '🌼', tone: 'from-emerald-100 to-lime-50', tag: 'Angka 1–10' },
   { path: '/games/shapes', title: 'Shape Master', desc: 'Kenali bentuk di sekitar kita', emoji: '🔷', tone: 'from-sky-100 to-cyan-50', tag: '7 bentuk' },
   { path: '/games/fashion', title: 'Fashion Studio', desc: 'Buat outfit paling menggemaskan', emoji: '👗', tone: 'from-purple-100 to-fuchsia-50', tag: 'Dress-up studio' },
+  { path: '/games/size', title: 'Big & Small', desc: 'Pilih benda yang paling besar atau kecil', emoji: '🐘', tone: 'from-cyan-100 to-blue-50', tag: 'Belajar ukuran' },
 ]
 export default function HomePage() {
   return (
@@ -28,7 +29,7 @@ export default function HomePage() {
         </section>
         <div className="mb-5 flex items-end justify-between">
           <div><p className="text-xs font-black uppercase tracking-[.2em] text-pink-400">Pilih petualangan</p><h2 className="mt-1 text-2xl font-black text-slate-800">Let's play! ✨</h2></div>
-          <span className="text-sm font-bold text-slate-400">5 permainan seru</span>
+          <span className="text-sm font-bold text-slate-400">6 permainan seru</span>
         </div>
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {games.map((g) => <Link key={g.path} to={g.path} className={`game-card group bg-gradient-to-br ${g.tone}`}>

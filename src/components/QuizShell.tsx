@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
+import { useEffect } from 'react'
 import { RotateCcw } from 'lucide-react'
+import SpeakButton from './SpeakButton'
+import { speakIndonesian } from './speech'
 
 type Props = {
   index: number; total: number; score: number; question: string; visual: ReactNode
@@ -9,6 +12,12 @@ type Props = {
   feedback?: string
 }
 export default function QuizShell(p: Props) {
+  useEffect(() => {
+    if (!p.finished && p.question) {
+      const timer = window.setTimeout(() => speakIndonesian(p.question), 350)
+      return () => window.clearTimeout(timer)
+    }
+  }, [p.question, p.finished])
   if (p.finished) return (
     <div className="game-panel mx-auto max-w-2xl p-7 text-center md:p-10">
       <div className="mb-3 text-6xl">🏆</div><h2 className="text-3xl font-black text-slate-800">Hebat sekali!</h2>
@@ -24,7 +33,7 @@ export default function QuizShell(p: Props) {
         <span className="rounded-full bg-amber-50 px-4 py-2 text-sm font-extrabold text-amber-600">⭐ {p.score}</span>
       </div>
       <div className="progress-track mb-7"><div className="progress-fill" style={{ width: `${(p.index / p.total) * 100}%` }}/></div>
-      <h2 className="mb-5 text-center text-2xl font-black text-slate-800 md:text-3xl">{p.question}</h2>
+      <div className="mb-5 flex flex-col items-center gap-3"><h2 className="text-center text-2xl font-black text-slate-800 md:text-3xl">{p.question}</h2><SpeakButton text={p.question} label="Dengarkan pertanyaan" /></div>
       <div className="visual-stage mb-7">{p.visual}</div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {p.options.map(o => {

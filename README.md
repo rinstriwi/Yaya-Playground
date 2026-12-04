@@ -37,11 +37,13 @@ src/
 
 ## Catatan migrasi
 
-- Semua lima permainan dipertahankan sebagai modul terpisah.
+- Semua enam permainan tersedia sebagai modul terpisah: Color Quest, Animal Friends, Counting Garden, Shape Master, Fashion Studio, dan Big & Small.
 - Color Quest memakai 24 warna dan 10 pertanyaan per sesi.
 - Animal Friends, Counting Garden, dan Shape Master mempertahankan format kuis pilihan ganda.
-- Fashion Studio menyediakan pilihan karakter, kategori outfit, tema Sanrio & Friends-inspired, dan drag-and-drop maupun tap-to-equip.
-- Ilustrasi karakter dan objek saat ini menggunakan SVG/emoji lokal sebagai placeholder yang bisa diganti aset final tanpa mengubah logika game.
+- Fashion Studio menyediakan pilihan karakter, kategori outfit, enam tema dengan palet warna, dekorasi, rambut, aksesori, dan koleksi outfit yang berbeda, serta drag-and-drop maupun tap-to-equip.
+- Big & Small berisi lima ronde untuk memilih benda paling besar atau paling kecil.
+- Pertanyaan kuis dibacakan otomatis dalam bahasa Indonesia jika browser mendukung Speech Synthesis. Tombol Dengarkan tersedia untuk mengulang suara; Fashion Studio juga membacakan instruksi permainan.
+- Ilustrasi karakter dan objek saat ini menggunakan CSS/emoji lokal sebagai placeholder yang bisa diganti aset final tanpa mengubah logika game.
 - Tema Sanrio & Friends adalah koleksi outfit terinspirasi tema/warna, bukan aset karakter resmi.
 
 ## Deployment Vercel

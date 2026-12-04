@@ -52,3 +52,11 @@ button{font:inherit;cursor:pointer}
 .wardrobe-item small{font-size:10px;color:#ad9bb0}
 .wardrobe-swatch{display:grid;width:48px;height:48px;place-items:center;border:3px solid #fff;border-radius:16px;font-size:26px;box-shadow:0 4px 12px #7d5c851c}
 @media(max-width:640px){.hero-art{right:-8px;top:12%;opacity:.45}.hero-art span{width:58px;height:58px;font-size:30px}.hero-card{min-height:350px}.doll-stage{min-height:440px}.game-panel{border-radius:24px}}
+.speak-button{border-color:#e9d5f2;background:#fbf5ff;color:#8856ad}
+.theme-choice{border:2px solid #ffffff;border-radius:999px;background:#ffffffd9;padding:8px 12px;font-size:12px;font-weight:900;color:#65536d;box-shadow:0 3px 10px #6b527a12;transition:.15s}
+.theme-choice.active{border-color:var(--theme-accent);background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--theme-accent) 18%,transparent);transform:translateY(-2px)}
+.size-stage{display:flex;width:100%;min-height:150px;flex-wrap:wrap;align-items:flex-end;justify-content:space-evenly;gap:12px;padding:12px}
+.size-object{display:flex;min-width:65px;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;color:#77647e}
+.size-object span{display:grid;height:92px;align-items:end;filter:drop-shadow(0 4px 4px #7b66851c)}
+.size-object small{font-size:11px;font-weight:900}
+@media(max-width:420px){.size-stage{gap:5px}.size-object{min-width:55px}.size-object span{height:80px}}

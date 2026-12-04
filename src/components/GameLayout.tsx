@@ -1,6 +1,7 @@
 import { ArrowLeft, House } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
+import SpeakButton from './SpeakButton'
 
 type Props = { title: string; subtitle: string; emoji: string; children: ReactNode }
 export default function GameLayout({ title, subtitle, emoji, children }: Props) {
@@ -18,6 +19,7 @@ export default function GameLayout({ title, subtitle, emoji, children }: Props) 
           <div className="mb-2 text-5xl">{emoji}</div>
           <h1 className="text-3xl font-black text-slate-800 md:text-4xl">{title}</h1>
           <p className="mt-2 font-bold text-slate-500">{subtitle}</p>
+          <div className="mt-3 flex justify-center"><SpeakButton text={`${title}. ${subtitle}`} label="Dengarkan" /></div>
         </section>
         {children}
       </div>
