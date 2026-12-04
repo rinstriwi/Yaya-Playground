@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{font-family:'Nunito',sans-serif;color:#334155;background:#fff8fc;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(circle at 8% 10%,#ffe6f2 0,transparent 25%),radial-gradient(circle at 90% 5%,#eee8ff 0,transparent 24%),#fff9fc}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+.soft-button{display:inline-flex;align-items:center;gap:8px;border:1px solid #f1e4ef;background:#fff;padding:10px 15px;border-radius:999px;font-size:13px;font-weight:900;color:#8b5a91;box-shadow:0 5px 16px #7c4d7b0c}
+.hero-card{border:1px solid #f8d9e9;border-radius:34px;background:linear-gradient(115deg,#ffe5f1 0%,#f7eaff 55%,#e8f4ff 100%);box-shadow:0 18px 50px #b56e9c12}
+.hero-art{position:absolute;right:7%;top:12%;display:grid;grid-template-columns:repeat(2,auto);gap:12px;align-items:center;transform:rotate(-7deg)}
+.hero-art span{display:grid;place-items:center;width:82px;height:82px;border:1px solid #fff9;border-radius:28px;background:#ffffffa8;font-size:42px;box-shadow:0 12px 24px #b56e9c16}
+.hero-art span:nth-child(2n){transform:translateY(22px) rotate(10deg)}
+.game-card{display:block;min-height:220px;padding:22px;border:1px solid #fff;border-radius:26px;box-shadow:0 12px 30px #8f6a9810;transition:transform .2s,box-shadow .2s}
+.game-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px #8f6a9820}
+.game-emoji{display:grid;place-items:center;width:68px;height:68px;border-radius:23px;background:#ffffffb8;font-size:38px;box-shadow:0 7px 18px #8f6a9810}
+.game-panel{border:1px solid #f1e4ef;border-radius:30px;background:#fff;box-shadow:0 16px 45px #8f6a9810}
+.progress-track{height:10px;overflow:hidden;border-radius:99px;background:#f2eaf4}
+.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#f28ab8,#b89be8);transition:width .25s}
+.visual-stage{display:grid;min-height:170px;place-items:center;border:2px dashed #f0d9eb;border-radius:24px;background:linear-gradient(135deg,#fff8fc,#f8f4ff)}
+.big-visual{font-size:84px;line-height:1.1;filter:drop-shadow(0 7px 5px #8b6c8b18)}
+.answer-card{display:flex;min-height:110px;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:2px solid #f1e7f1;border-radius:20px;background:#fff;padding:12px;color:#66546d;transition:.15s}
+.answer-card:hover:not(:disabled){transform:translateY(-2px);border-color:#e9b6d4;background:#fff8fc}
+.answer-card.correct{border-color:#79d4ae;background:#effcf5;color:#168653}
+.answer-card.wrong{border-color:#f4b58e;background:#fff5ed;color:#c36c34}
+.answer-card.muted{opacity:.5}
+.answer-visual{font-size:34px}
+.option-emoji{font-size:32px}
+.primary-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;background:linear-gradient(100deg,#ed83b5,#a98be5);padding:12px 22px;color:white;font-size:14px;font-weight:900;box-shadow:0 8px 18px #d78abc40}
+.color-target{display:grid;place-items:center}
+.color-object{display:grid;width:70px;height:70px;place-items:center;border:4px solid #fff;border-radius:22px;font-size:35px;box-shadow:0 8px 20px #6b527a20}
+.color-object.large{width:110px;height:110px;border-radius:32px;font-size:52px}
+.count-objects{display:flex;max-width:90%;flex-wrap:wrap;justify-content:center;gap:7px;font-size:35px}
+.doll-stage{position:relative;min-height:470px;overflow:hidden;border:1px solid #f2dfee;border-radius:26px;background:radial-gradient(circle at 50% 30%,#fff 0,#fff4fa 55%,#f5efff 100%);padding:15px}
+.character-pill,.category-tab{border:1px solid #f0e2ef;border-radius:999px;background:white;padding:8px 13px;font-size:12px;font-weight:900;color:#8d6c91}
+.character-pill.active,.category-tab.active{border-color:#d5b3ed;background:#f4eaff;color:#8d56b2}
+.doll{position:relative;width:190px;height:340px;margin:12px auto 0}
+.doll-head{position:absolute;z-index:3;left:58px;top:24px;width:74px;height:88px;border:3px solid #d49c85;border-radius:46% 46% 48% 48%}
+.doll-hair{position:absolute;z-index:4;left:51px;top:12px;width:88px;height:54px;border-radius:52% 52% 35% 35%;border:3px solid #241e2a}
+.doll-eyes{position:absolute;top:34px;left:14px;font-size:18px;color:#382532}.doll-smile{position:absolute;top:52px;left:30px;font-size:21px;color:#a65e72}
+.doll-neck{position:absolute;z-index:2;top:105px;left:86px;width:18px;height:25px}
+.doll-body{position:absolute;z-index:3;top:122px;left:48px;width:94px;height:105px;border:3px solid #9d719f;border-radius:30px 30px 18px 18px;display:grid;place-items:center;color:#fff;font-size:27px;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.doll-arms{position:absolute;z-index:2;top:132px;left:20px;width:150px;display:flex;justify-content:space-between}.doll-arms i{display:block;width:22px;height:100px;border:3px solid #d49c85;border-radius:99px;background:#f4c6a5;transform:rotate(12deg)}.doll-arms i+ i{transform:rotate(-12deg)}
+.doll-bottom{position:absolute;z-index:3;top:216px;left:54px;width:82px;height:62px;border:3px solid #9d719f;border-radius:8px 8px 24px 24px}
+.doll-legs{position:absolute;z-index:2;top:265px;left:69px;width:55px;display:flex;justify-content:space-between}.doll-legs i{width:18px;height:53px;border:2px solid #d49c85;border-radius:0 0 12px 12px;background:#f4c6a5}
+.doll-shoes{position:absolute;z-index:3;top:309px;left:57px;width:80px;display:flex;justify-content:space-between}.doll-shoes i{width:35px;height:18px;border-radius:14px;background:#a77cc9}
+.doll-accessory{position:absolute;z-index:5;top:104px;right:4px;font-size:31px}
+.wardrobe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.wardrobe-item{display:flex;min-height:116px;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #f0e4f0;border-radius:18px;background:#fff;padding:10px;text-align:center;font-size:12px;font-weight:900;color:#65536d}
+.wardrobe-item:hover{border-color:#d8b5eb;background:#fcf8ff}
+.wardrobe-item small{font-size:10px;color:#ad9bb0}
+.wardrobe-swatch{display:grid;width:48px;height:48px;place-items:center;border:3px solid #fff;border-radius:16px;font-size:26px;box-shadow:0 4px 12px #7d5c851c}
+@media(max-width:640px){.hero-art{right:-8px;top:12%;opacity:.45}.hero-art span{width:58px;height:58px;font-size:30px}.hero-card{min-height:350px}.doll-stage{min-height:440px}.game-panel{border-radius:24px}}
