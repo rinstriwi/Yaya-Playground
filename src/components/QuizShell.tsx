@@ -49,8 +49,8 @@ export default function QuizShell(p: Props) {
       <div className="visual-stage mb-7">{p.visual}</div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {p.options.map(o => {
-          const state = p.selected ? (o.id === p.correctId ? 'correct' : o.id === p.selected ? 'wrong' : 'muted') : ''
-          return <button key={o.id} disabled={!!p.selected} onClick={() => p.onAnswer(o.id)} className={`answer-card ${state}`}>
+          const state = p.selected ? (o.id === p.selected ? (o.id === p.correctId ? 'correct' : 'wrong') : p.selected === p.correctId ? 'muted' : '') : ''
+          return <button key={o.id} disabled={p.selected === p.correctId} onClick={() => p.onAnswer(o.id)} className={`answer-card ${state}`}>
             {o.visual && <span className="answer-visual">{o.visual}</span>}
             <span className="font-extrabold">{o.label}</span>
           </button>
@@ -58,7 +58,7 @@ export default function QuizShell(p: Props) {
       </div>
       <div className="mt-5 flex min-h-14 items-center justify-between gap-3">
         <p aria-live="polite" className={`font-extrabold ${p.selected ? (p.selected === p.correctId ? 'text-emerald-600' : 'text-orange-500') : 'text-slate-400'}`}>{spokenFeedback || (p.selected ? (p.selected === p.correctId ? 'Yay, kamu benar! 🎉' : 'Tidak apa-apa, coba lagi ya! 💗') : 'Pilih jawaban yang benar ya!')}</p>
-        {p.selected && (p.selected === p.correctId ? <button className="primary-button" onClick={p.onNext}>Lanjut <span>→</span></button> : <button className="primary-button" onClick={p.onRetry}>Coba lagi 💗</button>)}
+        {p.selected === p.correctId && <button className="primary-button" onClick={p.onNext}>Lanjut <span>→</span></button>}
       </div>
     </div>
   )

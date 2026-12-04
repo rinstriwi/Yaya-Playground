@@ -8,7 +8,7 @@ export default function GameLayout({ title, subtitle, emoji, children }: Props) 
   return (
     <main className="min-h-screen px-4 py-5 md:px-8">
       <div className="mx-auto max-w-5xl">
-        <header className="mb-6 flex items-center justify-between gap-3">
+        <header className="game-header mb-6 flex items-center justify-between gap-3">
           <Link to="/" className="soft-button"><ArrowLeft size={18} /><span className="hidden sm:inline">Kembali</span><House size={17} /></Link>
           <div className="text-right">
             <p className="text-xs font-extrabold uppercase tracking-[.18em] text-pink-500">Yaya's Playground</p>

@@ -2,7 +2,8 @@ import { ArrowRight, Sparkles, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const games = [
-  { path: '/games/color', title: 'Color Quest', desc: 'Petualangan mengenal 24 warna', emoji: '🎨', tone: 'from-pink-100 to-rose-50', tag: '10 pertanyaan' },
+  { path: '/games/color', title: 'Warna Dasar', desc: 'Belajar merah, kuning, dan biru', emoji: '🌈', tone: 'from-pink-100 to-rose-50', tag: 'Mudah sekali' },
+  { path: '/games/coloring', title: 'Mewarnai Ceria', desc: 'Warnai hewan, buah, putri, dan alam', emoji: '🖍️', tone: 'from-yellow-100 to-orange-50', tag: 'Kreasi bebas' },
   { path: '/games/animals', title: 'Animal Friends', desc: 'Tebak hewan-hewan lucu', emoji: '🦁', tone: 'from-amber-100 to-orange-50', tag: 'Tebak hewan' },
   { path: '/games/counting', title: 'Counting Garden', desc: 'Belajar berhitung sambil bermain', emoji: '🌼', tone: 'from-emerald-100 to-lime-50', tag: 'Angka 1–10' },
   { path: '/games/shapes', title: 'Shape Master', desc: 'Kenali bentuk di sekitar kita', emoji: '🔷', tone: 'from-sky-100 to-cyan-50', tag: '7 bentuk' },
@@ -11,7 +12,7 @@ const games = [
 ]
 export default function HomePage() {
   return (
-    <main className="min-h-screen overflow-hidden px-4 py-7 md:px-8">
+    <main className="home-page min-h-screen overflow-hidden px-4 py-7 md:px-8">
       <div className="mx-auto max-w-6xl">
         <header className="mb-10 flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm font-black text-pink-500"><span className="text-2xl">🌈</span> YAYA'S PLAYGROUND</div>
@@ -29,7 +30,7 @@ export default function HomePage() {
         </section>
         <div className="mb-5 flex items-end justify-between">
           <div><p className="text-xs font-black uppercase tracking-[.2em] text-pink-400">Pilih petualangan</p><h2 className="mt-1 text-2xl font-black text-slate-800">Let's play! ✨</h2></div>
-          <span className="text-sm font-bold text-slate-400">6 permainan seru</span>
+          <span className="text-sm font-bold text-slate-400">7 permainan seru</span>
         </div>
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {games.map((g) => <Link key={g.path} to={g.path} className={`game-card group bg-gradient-to-br ${g.tone}`}>
