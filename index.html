@@ -29,7 +29,22 @@ button{font:inherit;cursor:pointer;touch-action:manipulation;border:0;color:inhe
 .choice{border:3px solid #eee5f3;background:#fff;border-radius:18px;min-height:94px;padding:12px 6px;font-size:26px;font-weight:900;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}
 .choice span:last-child{font-size:14px}.choice.correct{background:#dff8e9;border-color:#65c995}.choice.wrong{background:#ffe6e6;border-color:#f28c94}.choice:disabled{cursor:default}
 .feedback{min-height:35px;margin:12px 0 2px;font-size:18px;font-weight:900}
-.finish{padding:26px 16px}.finish .trophy{font-size:70px}.finish h2{font-size:29px;margin:8px}
+.finish{padding:26px 16px}.finish .trophy{font-size:70px}
+.doll-stage{background:linear-gradient(145deg,#fff0f5,#eee9ff);border-radius:24px;padding:15px;min-height:265px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.doll{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.doll-hair{font-size:43px;line-height:1;margin-bottom:-13px;z-index:2}
+.doll-face{font-size:76px;line-height:1.15;filter:drop-shadow(0 3px 1px #00000012)}
+.doll-outfit{font-size:76px;line-height:1.1;margin-top:-5px}
+.doll-shoes{font-size:31px;margin-top:-3px}
+.doll-accessory{font-size:34px;position:absolute;top:14px;right:20px}
+.doll-makeup{font-size:23px;position:absolute;left:18px;top:40px}
+.doll-options{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:10px}
+.doll-opt{background:white;border:2px solid #eee2f4;border-radius:15px;padding:10px 12px;min-width:65px;font-weight:800;font-size:14px}
+.doll-opt.active{border-color:#8d70e8;background:#f0eaff}
+.doll-tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 1px}
+.doll-tab{white-space:nowrap;border-radius:13px;padding:10px 13px;background:#f1eaff;font-weight:900}
+.doll-tab.active{background:#7959d9;color:white}
+.finish h2{font-size:29px;margin:8px}
 .hidden{display:none!important}.footer{text-align:center;color:#8b7896;font-size:12px;margin:20px 0 0}
 @media(min-width:600px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}.game{min-height:165px}.panel{padding:25px}.choice{min-height:115px}}
 </style>
@@ -47,7 +62,7 @@ button{font:inherit;cursor:pointer;touch-action:manipulation;border:0;color:inhe
   <button class="game" data-game="color"><span class="emoji">🌈</span><b>Color Quest</b><small>Belajar warna</small></button>
   <button class="game" data-game="animal"><span class="emoji">🐘</span><b>Animal Friends</b><small>Kenali hewan</small></button>
   <button class="game" data-game="count"><span class="emoji">🍓</span><b>Counting Garden</b><small>Belajar angka</small></button>
-  <button class="game" data-game="shape"><span class="emoji">🔷</span><b>Shape Master</b><small>Belajar bentuk</small></button>
+  <button class="game" data-game="shape"><span class="emoji">🔷</span><b>Shape Master</b><small>Belajar bentuk</small></button>\n  <button class="game" data-game="doll"><span class="emoji">👗</span><b>Fashion Studio</b><small>Dandan & ganti baju</small></button>
  </div>
  <div class="tip"><span style="font-size:30px">💡</span><span>Yuk bermain bersama Ayah atau Bunda. Tidak perlu terburu-buru!</span></div>
 </section>
@@ -59,6 +74,29 @@ button{font:inherit;cursor:pointer;touch-action:manipulation;border:0;color:inhe
   <div class="visual" id="visual">🔴</div><div class="choices" id="choices"></div>
   <div class="feedback" id="feedback" aria-live="polite"></div>
   <button class="btn hidden" id="next" style="width:100%">Lanjut ➜</button>
+ </div>
+</section>
+<section id="dollStudio" class="hidden">
+ <div class="topline"><button class="btn secondary" id="dollBack">← Menu</button><b>👗 Fashion Studio</b><span>🎀</span></div>
+ <div class="panel">
+  <div class="question">Ayo dandani bonekanya!</div>
+  <div class="doll-stage">
+   <div class="doll-accessory" id="dollAccessory">🎀</div>
+   <div class="doll-makeup" id="dollMakeup">✨</div>
+   <div class="doll">
+    <div class="doll-hair" id="dollHair">💇🏻‍♀️</div>
+    <div class="doll-face" id="dollFace">👧🏻</div>
+    <div class="doll-outfit" id="dollOutfit">👗</div>
+    <div class="doll-shoes" id="dollShoes">👠</div>
+   </div>
+  </div>
+  <div class="doll-tabs" id="dollTabs" aria-label="Kategori gaya"></div>
+  <div class="doll-options" id="dollOptions"></div>
+  <div style="display:flex;gap:9px;margin-top:16px">
+   <button class="btn secondary" id="dollReset" style="flex:1">Ulangi</button>
+   <button class="btn" id="dollDone" style="flex:1">Selesai ✨</button>
+  </div>
+  <div id="dollMessage" class="feedback" aria-live="polite">Kreasikan gaya favoritmu!</div>
  </div>
 </section>
 <section id="finish" class="panel finish hidden">
@@ -86,7 +124,7 @@ function makeQuestions(type){
  });
 }
 function say(t){if(!('speechSynthesis'in window))return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
-function openGame(type){current=lastGame=type;questions=makeQuestions(type);round=0;score=0;$('home').classList.add('hidden');$('finish').classList.add('hidden');$('play').classList.remove('hidden');$('gameName').textContent=games[type].name;showQuestion()}
+function openGame(type){if(type==='doll'){openDoll();return}current=lastGame=type;questions=makeQuestions(type);round=0;score=0;$('home').classList.add('hidden');$('finish').classList.add('hidden');$('play').classList.remove('hidden');$('gameName').textContent=games[type].name;showQuestion()}
 function showQuestion(){
  let q=questions[round];$('round').textContent=(round+1)+'/5';$('bar').style.width=(round/5*100)+'%';$('feedback').textContent='';$('next').classList.add('hidden');$('instruction').textContent=games[current].instruction;$('visual').style.fontSize='76px';$('visual').textContent=q.visual;
  if(current==='color'){$('question').textContent='Mana warna '+q.label.toLowerCase()+'?';say('Mana warna '+q.label+'?')}
@@ -108,6 +146,45 @@ function choose(opt,btn){
  $('bar').style.width=((round+1)/5*100)+'%';$('next').textContent=round===4?'Lihat hasil 🎉':'Lanjut ➜';$('next').classList.remove('hidden');
 }
 function finish(){$('play').classList.add('hidden');$('finish').classList.remove('hidden');$('finishMsg').textContent='Yaya menjawab benar '+score+' dari 5 soal. Kamu luar biasa!';$('finishStars').textContent='⭐'.repeat(score)+'☆'.repeat(5-score);say('Selamat Yaya! Kamu sudah menyelesaikan permainan. Hebat!')}
+
+const dollLooks={
+ hair:{label:'Rambut',target:'dollHair',items:[['Rambut panjang','💇🏻‍♀️'],['Kuncir','👧🏻'],['Keriting','👩🏻‍🦱'],['Topi','👒'],['Mahkota','👑']]},
+ outfit:{label:'Baju',target:'dollOutfit',items:[['Dress pink','👗'],['Baju pesta','👸🏻'],['Overall','🩱'],['Baju kasual','👚'],['Piyama','🩷'],['Kostum peri','🧚🏻‍♀️']]},
+ shoes:{label:'Sepatu',target:'dollShoes',items:[['Sepatu hak','👠'],['Sneakers','👟'],['Sandal','🩴'],['Boots','👢']]},
+ accessory:{label:'Aksesori',target:'dollAccessory',items:[['Pita','🎀'],['Mahkota','👑'],['Bunga','🌸'],['Kacamata','🕶️'],['Tas','👜'],['Bando','💝']]},
+ makeup:{label:'Make up',target:'dollMakeup',items:[['Natural','✨'],['Blush pink','🌸'],['Lipstik','💄'],['Eyeshadow','🩷'],['Glitter','💖'],['Hati kecil','💕']]}
+};
+let dollCategory='hair';
+function openDoll(){
+ $('home').classList.add('hidden');$('play').classList.add('hidden');$('finish').classList.add('hidden');$('dollStudio').classList.remove('hidden');
+ renderDollTabs();renderDollOptions();say('Selamat datang di salon boneka! Ayo pilih gaya yang kamu suka.');
+}
+function renderDollTabs(){
+ $('dollTabs').innerHTML='';
+ Object.entries(dollLooks).forEach(([key,val])=>{
+  let b=document.createElement('button');b.className='doll-tab'+(key===dollCategory?' active':'');b.textContent=val.label;
+  b.addEventListener('click',()=>{dollCategory=key;renderDollTabs();renderDollOptions()});$('dollTabs').appendChild(b);
+ });
+}
+function renderDollOptions(){
+ const group=dollLooks[dollCategory];$('dollOptions').innerHTML='';
+ group.items.forEach((item,i)=>{
+  let b=document.createElement('button');b.className='doll-opt'+(i===0?' active':'');b.innerHTML='<span style="font-size:27px;display:block">'+item[1]+'</span>'+item[0];
+  b.addEventListener('click',()=>{
+   $(group.target).textContent=item[1];
+   $('dollOptions').querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+   $('dollMessage').textContent='Bagus sekali! Pilihan '+item[0]+' lucu! 💖';
+   say(item[0]+'! Cantik sekali!');
+  });$('dollOptions').appendChild(b);
+ });
+}
+$('dollBack').addEventListener('click',()=>{$('dollStudio').classList.add('hidden');$('home').classList.remove('hidden');if('speechSynthesis'in window)speechSynthesis.cancel()});
+$('dollReset').addEventListener('click',()=>{
+ $('dollHair').textContent='💇🏻‍♀️';$('dollOutfit').textContent='👗';$('dollShoes').textContent='👠';$('dollAccessory').textContent='🎀';$('dollMakeup').textContent='✨';
+ dollCategory='hair';renderDollTabs();renderDollOptions();$('dollMessage').textContent='Boneka siap didandani lagi!';say('Kita mulai lagi, yuk!');
+});
+$('dollDone').addEventListener('click',()=>{$('dollMessage').textContent='Taraaa! Karya Yaya cantik sekali! 🌟';say('Tara! Kamu desainer hebat!')});
+
 document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>openGame(b.dataset.game)));
 $('back').addEventListener('click',()=>{$('play').classList.add('hidden');$('home').classList.remove('hidden');if('speechSynthesis'in window)speechSynthesis.cancel()});
 $('next').addEventListener('click',()=>{round++;if(round>=5)finish();else showQuestion()});
