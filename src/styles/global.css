@@ -60,3 +60,15 @@ button{font:inherit;cursor:pointer}
 .size-object span{display:grid;height:92px;align-items:end;filter:drop-shadow(0 4px 4px #7b66851c)}
 .size-object small{font-size:11px;font-weight:900}
 @media(max-width:420px){.size-stage{gap:5px}.size-object{min-width:55px}.size-object span{height:80px}}
+
+/* Fashion Studio: distinct hair silhouettes and bottoms */
+.doll-hair.short{z-index:4;height:43px;border-radius:55% 55% 30% 30%;}
+.doll-hair.long{z-index:2;left:43px;top:12px;width:104px;height:166px;border:0;border-radius:48% 48% 24px 24px;clip-path:polygon(0 0,100% 0,100% 100%,76% 100%,72% 42%,28% 42%,24% 100%,0 100%);}
+.doll-hair.straight{z-index:2;left:43px;top:12px;width:104px;height:150px;border:0;border-radius:48% 48% 12px 12px;clip-path:polygon(0 0,100% 0,100% 100%,78% 100%,72% 42%,28% 42%,22% 100%,0 100%);}
+.doll-hair.wavy{z-index:2;left:40px;top:12px;width:110px;height:158px;border:0;border-radius:50% 50% 28px 28px;clip-path:polygon(0 0,100% 0,100% 78%,91% 88%,100% 100%,72% 100%,66% 84%,56% 100%,34% 100%,28% 84%,18% 100%,0 100%,9% 86%);}
+.doll-hair.hijab{z-index:5;left:43px;top:9px;width:104px;height:124px;border:3px solid #8d6ca5;border-radius:48% 48% 38% 38%;clip-path:polygon(0 0,100% 0,100% 74%,78% 100%,50% 88%,22% 100%,0 74%);}
+.doll-body.wear-dress{height:150px;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);border-radius:28px 28px 18px 18px;}
+.doll-body.wear-top{height:96px;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-radius:25px 25px 12px 12px;}
+.doll-bottom.skirt{top:211px;left:49px;width:92px;height:72px;border-radius:8px 8px 35px 35px;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);}
+.doll-bottom.pants{top:211px;left:55px;width:80px;height:78px;border-radius:8px 8px 8px 8px;clip-path:polygon(0 0,100% 0,100% 100%,55% 100%,50% 38%,45% 100%,0 100%);}
+.doll-bottom.shorts{top:211px;left:55px;width:80px;height:52px;border-radius:8px 8px 12px 12px;clip-path:polygon(0 0,100% 0,100% 100%,55% 100%,50% 65%,45% 100%,0 100%);}

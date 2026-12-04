@@ -7,5 +7,5 @@ export default function AnimalGame(){
  const [qs,setQs]=useState(build);const [i,setI]=useState(0);const [score,setScore]=useState(0);const [selected,setSelected]=useState<string|null>(null);const done=i>=qs.length;const q=qs[i]
  const restart=()=>{setQs(build());setI(0);setScore(0);setSelected(null)}
  if(done)return <QuizShell index={i} total={5} score={score} question="" visual={null} options={[]} selected={null} correctId="" onAnswer={()=>{}} onNext={()=>{}} finished onRestart={restart}/>
- return <QuizShell index={i} total={5} score={score} question="Ini hewan apa, ya?" visual={<span className="big-visual">{q.item[1]}</span>} options={q.options} selected={selected} correctId={q.item[0]} onAnswer={id=>{setSelected(id);if(id===q.item[0])setScore(s=>s+1)}} onNext={()=>{setI(x=>x+1);setSelected(null)}} finished={false} onRestart={restart}/>
+ return <QuizShell index={i} total={5} score={score} question="Ini hewan apa, ya?" visual={<span className="big-visual">{q.item[1]}</span>} options={q.options} selected={selected} correctId={q.item[0]} onAnswer={id=>{setSelected(id);if(id===q.item[0])setScore(s=>s+1)}} onNext={()=>{setI(x=>x+1);setSelected(null)}} finished={false} onRetry={()=>setSelected(null)} onRestart={restart}/>
 }

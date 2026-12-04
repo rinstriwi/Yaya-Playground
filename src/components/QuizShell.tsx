@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import SpeakButton from './SpeakButton'
 import { speakIndonesian } from './speech'
@@ -9,15 +9,27 @@ type Props = {
   options: { id: string; label: string; visual?: ReactNode }[]
   selected: string | null; correctId: string; onAnswer: (id: string) => void
   onNext: () => void; finished: boolean; onRestart: () => void
-  feedback?: string
+  feedback?: string; onRetry?: () => void
 }
 export default function QuizShell(p: Props) {
+  const [spokenFeedback, setSpokenFeedback] = useState('')
   useEffect(() => {
     if (!p.finished && p.question) {
       const timer = window.setTimeout(() => speakIndonesian(p.question), 350)
       return () => window.clearTimeout(timer)
     }
   }, [p.question, p.finished])
+  useEffect(() => {
+    if (!p.selected || p.finished) { setSpokenFeedback(''); return }
+    const correct = p.selected === p.correctId
+    const messages = correct
+      ? ['Yay, kamu benar!', 'Yes, Yaya hebat!', 'Good job, Yaya!', 'Pintar sekali! Kamu berhasil!']
+      : ['Yah, belum tepat. Tidak apa-apa, Yaya.', 'Tidak apa-apa, Sayang. Coba lagi, ya!', 'Hampir benar! Yuk, coba sekali lagi.', 'Semangat, Yaya! Kamu pasti bisa!']
+    const message = p.feedback ?? messages[Math.floor(Math.random() * messages.length)]
+    setSpokenFeedback(message)
+    const timer = window.setTimeout(() => speakIndonesian(message), 120)
+    return () => window.clearTimeout(timer)
+  }, [p.selected, p.correctId, p.finished, p.feedback])
   if (p.finished) return (
     <div className="game-panel mx-auto max-w-2xl p-7 text-center md:p-10">
       <div className="mb-3 text-6xl">🏆</div><h2 className="text-3xl font-black text-slate-800">Hebat sekali!</h2>
@@ -45,8 +57,8 @@ export default function QuizShell(p: Props) {
         })}
       </div>
       <div className="mt-5 flex min-h-14 items-center justify-between gap-3">
-        <p className={`font-extrabold ${p.selected ? (p.selected === p.correctId ? 'text-emerald-600' : 'text-orange-500') : 'text-slate-400'}`}>{p.feedback ?? (p.selected ? (p.selected === p.correctId ? 'Pintar sekali! 🎉' : 'Tidak apa-apa, coba lagi nanti! 💗') : 'Pilih jawaban yang benar ya!')}</p>
-        {p.selected && <button className="primary-button" onClick={p.onNext}>Lanjut <span>→</span></button>}
+        <p aria-live="polite" className={`font-extrabold ${p.selected ? (p.selected === p.correctId ? 'text-emerald-600' : 'text-orange-500') : 'text-slate-400'}`}>{spokenFeedback || (p.selected ? (p.selected === p.correctId ? 'Yay, kamu benar! 🎉' : 'Tidak apa-apa, coba lagi ya! 💗') : 'Pilih jawaban yang benar ya!')}</p>
+        {p.selected && (p.selected === p.correctId ? <button className="primary-button" onClick={p.onNext}>Lanjut <span>→</span></button> : <button className="primary-button" onClick={p.onRetry}>Coba lagi 💗</button>)}
       </div>
     </div>
   )
