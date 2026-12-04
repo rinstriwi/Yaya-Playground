@@ -15,7 +15,7 @@ export default function ColoringPainter() {
   const { category, itemId } = useParams()
   const items = category === 'fruits' ? coloringFruits : coloringAnimals
   const item = items.find(entry => entry.id === itemId) ?? items[0]
-  const [color, setColor] = useState(palette[0][1])
+  const [color, setColor] = useState<string>(palette[0][1])
   const [done, setDone] = useState(false)
   const [completedMessage, setCompletedMessage] = useState(feedback[0])
   const [resetKey, setResetKey] = useState(0)
