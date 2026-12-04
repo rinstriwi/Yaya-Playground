@@ -1,0 +1,44 @@
+import type { ReactNode } from 'react'
+import { RotateCcw, Star } from 'lucide-react'
+
+type Props = {
+  index: number; total: number; score: number; question: string; visual: ReactNode
+  options: { id: string; label: string; visual?: ReactNode }[]
+  selected: string | null; correctId: string; onAnswer: (id: string) => void
+  onNext: () => void; finished: boolean; onRestart: () => void
+  feedback?: string
+}
+export default function QuizShell(p: Props) {
+  if (p.finished) return (
+    <div className="game-panel mx-auto max-w-2xl p-7 text-center md:p-10">
+      <div className="mb-3 text-6xl">🏆</div><h2 className="text-3xl font-black text-slate-800">Hebat sekali!</h2>
+      <p className="mt-2 text-lg font-bold text-slate-500">Yaya mendapat {p.score} dari {p.total} bintang!</p>
+      <div className="my-6 text-5xl">{'⭐'.repeat(Math.max(1, p.score))}</div>
+      <button className="primary-button mx-auto" onClick={p.onRestart}><RotateCcw size={18}/> Main lagi</button>
+    </div>
+  )
+  return (
+    <div className="game-panel mx-auto max-w-3xl p-5 md:p-8">
+      <div className="mb-6 flex items-center justify-between gap-3">
+        <span className="rounded-full bg-purple-50 px-4 py-2 text-sm font-extrabold text-purple-600">Pertanyaan {p.index + 1} dari {p.total}</span>
+        <span className="rounded-full bg-amber-50 px-4 py-2 text-sm font-extrabold text-amber-600">⭐ {p.score}</span>
+      </div>
+      <div className="progress-track mb-7"><div className="progress-fill" style={{ width: `${(p.index / p.total) * 100}%` }}/></div>
+      <h2 className="mb-5 text-center text-2xl font-black text-slate-800 md:text-3xl">{p.question}</h2>
+      <div className="visual-stage mb-7">{p.visual}</div>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {p.options.map(o => {
+          const state = p.selected ? (o.id === p.correctId ? 'correct' : o.id === p.selected ? 'wrong' : 'muted') : ''
+          return <button key={o.id} disabled={!!p.selected} onClick={() => p.onAnswer(o.id)} className={`answer-card ${state}`}>
+            {o.visual && <span className="answer-visual">{o.visual}</span>}
+            <span className="font-extrabold">{o.label}</span>
+          </button>
+        })}
+      </div>
+      <div className="mt-5 flex min-h-14 items-center justify-between gap-3">
+        <p className={`font-extrabold ${p.selected ? (p.selected === p.correctId ? 'text-emerald-600' : 'text-orange-500') : 'text-slate-400'}`}>{p.feedback ?? (p.selected ? (p.selected === p.correctId ? 'Pintar sekali! 🎉' : 'Tidak apa-apa, coba lagi nanti! 💗') : 'Pilih jawaban yang benar ya!')}</p>
+        {p.selected && <button className="primary-button" onClick={p.onNext}>Lanjut <span>→</span></button>}
+      </div>
+    </div>
+  )
+}
