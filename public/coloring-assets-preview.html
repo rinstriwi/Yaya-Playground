@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Yaya Coloring Assets Preview</title>
+<style>
+  body{margin:24px;background:#fff8fc;color:#334155;font:700 14px system-ui,sans-serif}h1{font-size:24px}h2{margin-top:28px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.card{padding:10px;border:2px solid #f1e4ef;border-radius:16px;background:#fff;text-align:center}.card img{display:block;width:100%;height:150px;object-fit:contain;background:#fff}.card b{display:block;margin-top:8px}
+</style>
+<h1>Yaya's Playground — Coloring Assets</h1>
+<h2>Sanrio</h2><div class="grid" id="sanrio"></div>
+<h2>Animals</h2><div class="grid" id="animals"></div>
+<h2>Fruits</h2><div class="grid" id="fruits"></div>
+<script>
+const groups={sanrio:['badtz-maru','cinnamoroll','gudetama','hangyodon','hello-kitty','keroppi','kuromi','little-twin-stars','my-melody','pochacco','pompompurin','tuxedosam'].map(x=>`images/sanrio/${x}.png`),animals:['bunny','cat','cow','duckling','elephant','giraffe','lamb','lion','panda','penguin','puppy','turtle'].map(x=>`images/animals/${x}.svg`),fruits:['anggur','apel','ceri','jeruk','lemon','mangga','nanas','persik','pir','pisang','semangka','stroberi'].map(x=>`images/fruits/${x}.svg`)};
+for(const [group,files] of Object.entries(groups))for(const file of files){const card=document.createElement('div');card.className='card';const img=document.createElement('img');img.src=file;img.alt=file;const label=document.createElement('b');label.textContent=file.split('/').pop();card.append(img,label);document.getElementById(group).append(card)}
+</script>

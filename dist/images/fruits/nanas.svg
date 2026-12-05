@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buah nanas" shape-rendering="geometricPrecision">
+  <title>Buah nanas</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g stroke="#171717" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+    <!-- Crown leaves, each a closed shape -->
+    <path d="M255 125 C216 91 213 48 230 31 C258 49 268 84 255 125Z"/>
+    <path d="M256 125 C246 75 272 36 297 33 C310 69 288 104 256 125Z"/>
+    <path d="M252 124 C203 118 174 87 180 61 C217 61 243 88 252 124Z"/>
+    <path d="M260 124 C299 113 330 86 326 60 C292 61 267 91 260 124Z"/>
+    <!-- Pineapple body -->
+    <path d="M157 133 Q256 105 355 133 Q391 204 365 359 Q352 427 256 438 Q160 427 147 359 Q121 204 157 133Z"/>
+    <!-- Diamond pattern, closed diamonds contained inside body -->
+    <path d="M194 173 L226 195 L194 219 L162 195Z"/>
+    <path d="M256 160 L288 184 L256 208 L224 184Z"/>
+    <path d="M318 173 L350 195 L318 219 L286 195Z"/>
+    <path d="M163 239 L195 263 L163 287 L131 263Z"/>
+    <path d="M225 226 L257 250 L225 274 L193 250Z"/>
+    <path d="M287 226 L319 250 L287 274 L255 250Z"/>
+    <path d="M349 239 L381 263 L349 287 L317 263Z"/>
+    <path d="M194 304 L226 328 L194 352 L162 328Z"/>
+    <path d="M256 291 L288 315 L256 339 L224 315Z"/>
+    <path d="M318 304 L350 328 L318 352 L286 328Z"/>
+    <path d="M225 369 L257 393 L225 417 L193 393Z"/>
+    <path d="M287 369 L319 393 L287 417 L255 393Z"/>
+    <!-- Face -->
+    <ellipse cx="226" cy="282" rx="8" ry="12" fill="#171717" stroke="none"/>
+    <ellipse cx="286" cy="282" rx="8" ry="12" fill="#171717" stroke="none"/>
+    <path d="M239 308 Q256 324 273 308" fill="none"/>
+  </g>
+</svg>

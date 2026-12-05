@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buah ceri" shape-rendering="geometricPrecision">
+  <title>Buah ceri</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g stroke="#171717" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+    <!-- Stems -->
+    <path d="M255 201 C253 132 227 99 197 70" fill="none"/>
+    <path d="M256 201 C278 128 312 102 345 78" fill="none"/>
+    <!-- Leaf -->
+    <path d="M269 111 C286 60 341 51 371 80 C342 118 302 128 269 111Z"/>
+    <path d="M278 109 Q322 90 354 81" fill="none"/>
+    <!-- Two separate cherry fruits -->
+    <path d="M256 199 C220 178 166 194 143 237 C113 293 145 373 202 391 C254 408 287 353 282 293 C280 250 275 216 256 199Z"/>
+    <path d="M256 199 C292 178 346 194 369 237 C399 293 367 373 310 391 C258 408 225 353 230 293 C232 250 237 216 256 199Z"/>
+    <!-- Faces -->
+    <ellipse cx="205" cy="293" rx="9" ry="13" fill="#171717" stroke="none"/>
+    <ellipse cx="247" cy="293" rx="9" ry="13" fill="#171717" stroke="none"/>
+    <path d="M211 321 Q226 333 241 321" fill="none"/>
+  </g>
+</svg>

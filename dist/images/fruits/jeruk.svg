@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buah jeruk" shape-rendering="geometricPrecision">
+  <title>Buah jeruk</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g stroke="#171717" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+    <!-- Leaf and stem -->
+    <path d="M252 95 C222 57 167 58 145 91 C185 111 226 112 252 95Z"/>
+    <path d="M245 96 Q205 84 170 82" fill="none"/>
+    <path d="M252 105 Q258 82 279 68" fill="none"/>
+    <!-- Orange body -->
+    <path d="M256 113 C203 104 151 130 128 179 C91 257 120 357 190 398 C225 418 287 418 322 398 C392 357 421 257 384 179 C361 130 309 104 256 113Z"/>
+    <path d="M256 113 C248 103 249 91 256 82 C265 92 265 103 256 113Z"/>
+    <!-- Citrus segment hints: closed wedges, contained in body -->
+    <path d="M256 151 C224 169 196 197 184 232 C215 225 241 223 256 226Z"/>
+    <path d="M256 151 C288 169 316 197 328 232 C297 225 271 223 256 226Z"/>
+    <path d="M184 252 C187 294 211 330 241 349 C240 314 244 272 256 241Z"/>
+    <path d="M328 252 C325 294 301 330 271 349 C272 314 268 272 256 241Z"/>
+    <!-- Face -->
+    <ellipse cx="218" cy="277" rx="10" ry="14" fill="#171717" stroke="none"/>
+    <ellipse cx="294" cy="277" rx="10" ry="14" fill="#171717" stroke="none"/>
+    <path d="M239 310 Q256 326 273 310" fill="none"/>
+    <ellipse cx="190" cy="304" rx="13" ry="7"/>
+    <ellipse cx="322" cy="304" rx="13" ry="7"/>
+  </g>
+</svg>

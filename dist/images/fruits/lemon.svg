@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buah lemon" shape-rendering="geometricPrecision">
+  <title>Buah lemon</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g stroke="#171717" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+    <!-- Leaf and stem -->
+    <path d="M252 141 Q244 103 265 76" fill="none"/>
+    <path d="M260 106 C278 64 329 55 355 82 C329 120 291 128 260 106Z"/>
+    <path d="M269 104 Q308 84 341 80" fill="none"/>
+    <!-- Lemon body: pointed oval -->
+    <path d="M91 260 Q118 223 157 188 C215 135 296 135 355 188 Q394 223 421 260 Q394 297 355 332 C296 385 215 385 157 332 Q118 297 91 260Z"/>
+    <path d="M91 260 Q67 260 57 245 Q73 225 103 233"/>
+    <path d="M421 260 Q445 260 455 245 Q439 225 409 233"/>
+    <!-- Face -->
+    <ellipse cx="218" cy="258" rx="9" ry="13" fill="#171717" stroke="none"/>
+    <ellipse cx="294" cy="258" rx="9" ry="13" fill="#171717" stroke="none"/>
+    <path d="M234 289 Q256 309 278 289" fill="none"/>
+    <ellipse cx="190" cy="289" rx="12" ry="7"/>
+    <ellipse cx="322" cy="289" rx="12" ry="7"/>
+  </g>
+</svg>

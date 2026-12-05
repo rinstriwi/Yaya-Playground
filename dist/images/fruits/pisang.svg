@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buah pisang" shape-rendering="geometricPrecision">
+  <title>Buah pisang</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g stroke="#171717" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+    <!-- Banana silhouette: one closed crescent body -->
+    <path d="M115 153 C148 275 235 349 357 337 C396 333 425 307 432 271 C436 251 425 231 406 226 C388 221 372 232 359 248 C277 256 215 196 194 112 C188 89 169 76 148 83 C123 91 108 119 115 153Z"/>
+    <!-- Tip caps -->
+    <path d="M115 153 Q95 144 89 126 Q91 104 111 94 Q125 102 128 119"/>
+    <path d="M406 226 Q432 218 445 235 Q451 253 432 271 Q420 258 405 258"/>
+    <!-- Inner curve, intentionally contained within the banana -->
+    <path d="M151 135 C190 242 265 297 363 287" fill="none"/>
+    <!-- Small smile -->
+    <ellipse cx="278" cy="237" rx="8" ry="12" fill="#171717" stroke="none"/>
+    <ellipse cx="310" cy="236" rx="8" ry="12" fill="#171717" stroke="none"/>
+    <path d="M282 261 Q294 272 306 261" fill="none"/>
+  </g>
+</svg>

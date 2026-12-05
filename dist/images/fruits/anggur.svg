@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buah anggur" shape-rendering="geometricPrecision">
+  <title>Buah anggur</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g stroke="#171717" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+    <!-- Vine and leaf -->
+    <path d="M255 95 Q253 72 273 56" fill="none"/>
+    <path d="M263 81 C285 44 339 47 354 78 C323 97 287 99 263 81Z"/>
+    <path d="M269 81 Q307 76 337 68" fill="none"/>
+    <!-- Individual closed grapes, spaced so each is independently paintable -->
+    <circle cx="205" cy="155" r="49"/>
+    <circle cx="307" cy="155" r="49"/>
+    <circle cx="153" cy="246" r="49"/>
+    <circle cx="256" cy="246" r="49"/>
+    <circle cx="359" cy="246" r="49"/>
+    <circle cx="205" cy="337" r="49"/>
+    <circle cx="307" cy="337" r="49"/>
+    <circle cx="256" cy="420" r="43"/>
+    <!-- Tiny friendly faces on selected grapes -->
+    <ellipse cx="190" cy="151" rx="5" ry="8" fill="#171717" stroke="none"/>
+    <ellipse cx="220" cy="151" rx="5" ry="8" fill="#171717" stroke="none"/>
+    <path d="M194 170 Q205 181 216 170" fill="none"/>
+  </g>
+</svg>

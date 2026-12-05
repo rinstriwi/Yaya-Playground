@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buah stroberi" shape-rendering="geometricPrecision">
+  <title>Buah stroberi</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g stroke="#171717" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+    <!-- Leaf crown -->
+    <path d="M255 142 C211 103 171 113 160 143 C196 151 226 154 255 142Z"/>
+    <path d="M256 142 C252 103 275 84 303 99 C291 123 276 138 256 142Z"/>
+    <path d="M256 142 C286 112 330 119 346 148 C312 158 281 158 256 142Z"/>
+    <path d="M256 143 Q254 126 260 111" fill="none"/>
+    <!-- Strawberry body -->
+    <path d="M160 153 C119 165 105 213 123 260 C145 322 203 381 256 421 C309 381 367 322 389 260 C407 213 393 165 352 153 C318 143 285 159 256 178 C227 159 194 143 160 153Z"/>
+    <!-- seeds as filled seed marks -->
+    <g fill="#171717" stroke="none">
+      <ellipse cx="178" cy="211" rx="5" ry="9" transform="rotate(-20 178 211)"/>
+      <ellipse cx="231" cy="222" rx="5" ry="9" transform="rotate(12 231 222)"/>
+      <ellipse cx="292" cy="221" rx="5" ry="9" transform="rotate(-12 292 221)"/>
+      <ellipse cx="345" cy="211" rx="5" ry="9" transform="rotate(20 345 211)"/>
+      <ellipse cx="155" cy="275" rx="5" ry="9" transform="rotate(-20 155 275)"/>
+      <ellipse cx="211" cy="286" rx="5" ry="9" transform="rotate(12 211 286)"/>
+      <ellipse cx="301" cy="286" rx="5" ry="9" transform="rotate(-12 301 286)"/>
+      <ellipse cx="357" cy="275" rx="5" ry="9" transform="rotate(20 357 275)"/>
+      <ellipse cx="256" cy="344" rx="5" ry="9"/>
+    </g>
+    <!-- Face -->
+    <ellipse cx="225" cy="310" rx="8" ry="12" fill="#171717" stroke="none"/>
+    <ellipse cx="287" cy="310" rx="8" ry="12" fill="#171717" stroke="none"/>
+    <path d="M238 337 Q256 353 274 337" fill="none"/>
+  </g>
+</svg>

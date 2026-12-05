@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Buah persik" shape-rendering="geometricPrecision">
+  <title>Buah persik</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g stroke="#171717" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff">
+    <!-- Leaf -->
+    <path d="M256 117 C286 67 345 66 368 99 C335 133 293 139 256 117Z"/>
+    <path d="M265 115 Q310 93 349 94" fill="none"/>
+    <!-- Peach body -->
+    <path d="M256 149 C205 103 136 134 122 201 C105 281 163 374 235 410 Q256 421 277 410 C349 374 407 281 390 201 C376 134 307 103 256 149Z"/>
+    <!-- Central cleft is a contained line, not an opening to the outside -->
+    <path d="M256 151 C245 207 242 269 256 321 C270 269 267 207 256 151Z"/>
+    <!-- Face -->
+    <ellipse cx="213" cy="279" rx="9" ry="13" fill="#171717" stroke="none"/>
+    <ellipse cx="299" cy="279" rx="9" ry="13" fill="#171717" stroke="none"/>
+    <path d="M238 315 Q256 333 274 315" fill="none"/>
+    <ellipse cx="184" cy="309" rx="13" ry="7"/>
+    <ellipse cx="328" cy="309" rx="13" ry="7"/>
+  </g>
+</svg>

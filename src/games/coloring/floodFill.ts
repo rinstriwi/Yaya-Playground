@@ -1,3 +1,52 @@
+type BoundaryOptions = { darkThreshold?: number; dilationRadius?: number }
+
+/**
+ * Converts anti-aliased artwork into a private binary boundary mask.
+ * Only dark ink is expanded; the visible artwork is never modified.
+ * A small local dilation closes tiny raster gaps without allowing the
+ * flood-fill to cross unrelated regions.
+ */
+export function createBoundaryMask(source: ImageData, options: BoundaryOptions = {}): ImageData {
+  const darkThreshold = options.darkThreshold ?? 220
+  const radius = options.dilationRadius ?? 2
+  const { width, height, data } = source
+  const dark = new Uint8Array(width * height)
+  const output = new ImageData(width, height)
+  output.data.fill(255)
+
+  for (let pixel = 0; pixel < dark.length; pixel += 1) {
+    const offset = pixel * 4
+    const alpha = data[offset + 3]
+    const luminance = 0.2126 * data[offset] + 0.7152 * data[offset + 1] + 0.0722 * data[offset + 2]
+    if (alpha > 20 && luminance < darkThreshold) dark[pixel] = 1
+  }
+
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      let isBoundary = false
+      for (let dy = -radius; dy <= radius && !isBoundary; dy += 1) {
+        for (let dx = -radius; dx <= radius; dx += 1) {
+          if (dx * dx + dy * dy > radius * radius) continue
+          const nx = x + dx
+          const ny = y + dy
+          if (nx >= 0 && nx < width && ny >= 0 && ny < height && dark[ny * width + nx]) {
+            isBoundary = true
+            break
+          }
+        }
+      }
+      if (isBoundary) {
+        const offset = (y * width + x) * 4
+        output.data[offset] = 0
+        output.data[offset + 1] = 0
+        output.data[offset + 2] = 0
+        output.data[offset + 3] = 255
+      }
+    }
+  }
+  return output
+}
+
 /**
  * Finds the contiguous light region around a tapped pixel.
  * Dark SVG ink acts as the boundary. Regions that reach the canvas edge
@@ -69,8 +118,57 @@ export function findFloodFillRegion(
   return queue.slice(0, tail)
 }
 
+/**
+ * Fills the small anti-aliased halo just inside an outline. Candidates must
+ * be adjacent to the already-found region, sit inside the private boundary
+ * mask, and not be dark ink in the original artwork. This cannot cross a
+ * real black line or recursively spread into a neighbouring region.
+ */
+export function expandRegionToOutline(
+  source: ImageData,
+  boundary: ImageData,
+  region: Int32Array,
+  radius = 1,
+  inkThreshold = 55,
+): Int32Array {
+  const { width, height, data } = source
+  const boundaryData = boundary.data
+  const included = new Uint8Array(width * height)
+  const result: number[] = []
+  for (const pixel of region) {
+    if (!included[pixel]) { included[pixel] = 1; result.push(pixel) }
+  }
+
+  const luminance = (pixels: Uint8ClampedArray, pixel: number) => {
+    const offset = pixel * 4
+    return 0.2126 * pixels[offset] + 0.7152 * pixels[offset + 1] + 0.0722 * pixels[offset + 2]
+  }
+
+  for (const pixel of region) {
+    const x = pixel % width
+    const y = Math.floor(pixel / width)
+    for (let dy = -radius; dy <= radius; dy += 1) {
+      for (let dx = -radius; dx <= radius; dx += 1) {
+        if (dx === 0 && dy === 0 || dx * dx + dy * dy > radius * radius) continue
+        const nx = x + dx
+        const ny = y + dy
+        if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue
+        const candidate = ny * width + nx
+        if (included[candidate]) continue
+        // Only touch the locally expanded boundary, never ordinary neighbour pixels.
+        if (luminance(boundaryData, candidate) > 128) continue
+        // Preserve the actual ink; this admits white/grey anti-alias pixels only.
+        if (luminance(data, candidate) <= inkThreshold) continue
+        included[candidate] = 1
+        result.push(candidate)
+      }
+    }
+  }
+  return Int32Array.from(result)
+}
+
 /** Paints a set of flood-filled pixels into a transparent fill-layer ImageData. */
-export function applyColorToPixels(target: ImageData, pixels: Int32Array, hex: string): void {
+export function applyColorToPixels(target: ImageData, pixels: Int32Array, hex: string, glitter = false): void {
   const normalized = hex.replace('#', '')
   if (!/^[0-9a-fA-F]{6}$/.test(normalized)) return
 
@@ -84,5 +182,11 @@ export function applyColorToPixels(target: ImageData, pixels: Int32Array, hex: s
     target.data[offset + 1] = green
     target.data[offset + 2] = blue
     target.data[offset + 3] = 255
+    // Deterministic tiny highlights keep the glitter texture stable between repaints.
+    if (glitter && ((pixels[i] * 37 + i * 17) % 257) < 4) {
+      target.data[offset] = 255
+      target.data[offset + 1] = 255
+      target.data[offset + 2] = 255
+    }
   }
 }
